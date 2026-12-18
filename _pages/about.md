@@ -15,7 +15,7 @@ selected_papers: false # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
 ---
 
-Hi! I'm Ander, a PhD. student at the [Max Planck Institute for Software Systems](https://www.mpi-sws.org), under the supervision of [Dr. Manuel Gomez Rodriguez](https://people.mpi-sws.org/~manuelgr/) and as part of the IMPRS-TRUST program. Previously, I interned with Amazon’s Supply Chain Optimization Technologies ([SCOT](https://www.amazon.science/tag/supply-chain-optimization-technologies) ) team, where I worked on sequential optimization and reinforcement learning for inventory allocation. Prior to this, I obtained my masters in Physics at Heidelberg University under the supervision of [Dr. Sarah Bosman](https://sites.google.com/view/sarahbosman), and graduated in 2023 from the Complutense University of Madrid in Mathematics and Theoretical Physics.
+Hi! I'm Ander, a PhD. student at the [Max Planck Institute for Software Systems](https://www.mpi-sws.org), under the supervision of [Dr. Manuel Gomez Rodriguez](https://people.mpi-sws.org/~manuelgr/) and as part of the IMPRS-TRUST program. Previously, I interned with Amazon’s Supply Chain Optimization Technologies ([SCOT](https://www.amazon.science/tag/supply-chain-optimization-technologies)) team, where I worked on sequential optimization and reinforcement learning for inventory allocation. Prior to this, I obtained my masters in Physics at Heidelberg University under the supervision of [Dr. Sarah Bosman](https://sites.google.com/view/sarahbosman), and graduated in 2023 from the Complutense University of Madrid in Mathematics and Theoretical Physics.
 
 Some of my interests include:
 
