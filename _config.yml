@@ -277,7 +277,8 @@ sass:
 # -----------------------------------------------------------------------------
 
 jekyll-minifier:
-  exclude: ["robots.txt", "assets/js/search/*.js"]
+  # Sass already compresses main.css. A second pass removes required spaces around + in calc().
+  exclude: ["robots.txt", "assets/js/search/*.js", "assets/css/main.css"]
   uglifier_args:
     harmony: true
 
