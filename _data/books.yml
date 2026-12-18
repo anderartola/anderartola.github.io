@@ -1,0 +1,38 @@
+# Add books below in the order you want them to appear.
+# Copy an entry below to add another book. You can include a note like this:
+#
+# - title: "Book title"
+#   authors: "Author One and Author Two"
+#   note: >-
+#     An optional note about why you recommend it.
+#
+# - title: "Another book"
+#   authors: "Author Name"
+#
+# The note is optional. Keep quotation marks around titles and authors.
+- title: "L’Étranger"
+  authors: "Albert Camus"
+
+- title: "La Peste"
+  authors: "Albert Camus"
+
+- title: "Moral Economics"
+  authors: "Alvin E. Roth"
+
+- title: "Surely You're Joking, Mr. Feynman!"
+  authors: "Richard P. Feynman"
+
+- title: "Predictably Irrational"
+  authors: "Dan Ariely"
+
+- title: "Differential Geometry of Curves and Surfaces"
+  authors: "Manfredo P. do Carmo"
+
+- title: "Thinking, Fast and Slow"
+  authors: "Daniel Kahneman"
+
+- title: "In Search of Klingsor"
+  authors: "Jorge Volpi"
+
+- title: "Prediction, Learning, and Games"
+  authors: "Nicolò Cesa-Bianchi and Gábor Lugosi"

@@ -76,5 +76,27 @@ layout: default
     {% if site.newsletter.enabled and site.footer_fixed %}
       {% include scripts/newsletter.liquid center=true %}
     {% endif %}
+
+    {% if site.data.books.size > 0 %}
+      <div class="book-picker" hidden>
+        <button type="button" aria-controls="book-recommendation">
+          <i class="ti ti-book" aria-hidden="true"></i>
+          Pick a random book
+        </button>
+        <div id="book-recommendation" role="status" aria-atomic="true">
+          {% for book in site.data.books %}
+            <div class="book-pick" hidden>
+              <a href="{{ '/books/' | relative_url }}#book-{{ forloop.index }}">{{ book.title | escape }}</a>
+              <p>{{ book.authors | escape }}</p>
+              {% assign note = book.note | default: '' | strip %}
+              {% if note != empty %}
+                <p>{{ note | escape | newline_to_br }}</p>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+      <script src="{{ '/assets/js/random-book.js' | relative_url | bust_file_cache }}" defer></script>
+    {% endif %}
   </article>
 </div>

@@ -1,0 +1,466 @@
+.book-picker {
+  margin: 1.25rem auto 0;
+  max-width: 32rem;
+  text-align: center;
+
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--global-divider-color);
+    border-radius: 2rem;
+    background: transparent;
+    color: var(--global-text-color);
+    font-size: 0.82rem;
+    opacity: 0.75;
+    cursor: pointer;
+
+    i {
+      font-size: 1rem;
+    }
+
+    &:hover,
+    &:focus-visible {
+      border-color: var(--global-theme-color);
+      opacity: 1;
+    }
+  }
+
+  .book-pick {
+    margin-top: 0.85rem;
+    scroll-margin-bottom: 3.5rem;
+    overflow-wrap: anywhere;
+
+    a {
+      font:
+        1.1rem Georgia,
+        "Times New Roman",
+        serif;
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: var(--global-theme-color);
+      text-underline-offset: 0.18em;
+    }
+
+    p {
+      margin: 0.3rem 0 0;
+      font-size: 0.88rem;
+    }
+  }
+}
+
+.bookshelf {
+  --shelf-back: #f0e9dc;
+  --shelf-wood: #b58a60;
+  --shelf-edge: #8f6542;
+  --shelf-paper: #faf7f0;
+  --shelf-ink: #343a35;
+  --shelf-muted: #696c61;
+
+  max-width: 46rem;
+  margin-top: 2.5rem;
+
+  .bookshelf-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .bookshelf-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+  }
+
+  .bookshelf-count {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.9rem;
+    font-style: italic;
+    opacity: 0.65;
+  }
+
+  .bookshelf-case {
+    padding: 0 0.75rem;
+    border: 1px solid var(--shelf-edge);
+    border-top: 0.65rem solid var(--shelf-wood);
+    border-radius: 4px 4px 2px 2px;
+    background: linear-gradient(90deg, var(--shelf-wood), #c19a73 50%, var(--shelf-wood));
+    box-shadow: 0 12px 24px -16px rgba(55, 37, 20, 0.5);
+  }
+
+  .bookshelf-interior {
+    --shelf-inset: clamp(0.65rem, 3vw, 1.7rem);
+    --plant-width: 4rem;
+    --tallest-book: clamp(14.2rem, 34vw, 18rem);
+    --board-height: 0.9rem;
+    --row-height: calc(2.5rem + var(--tallest-book) + var(--board-height));
+
+    position: relative;
+    padding: 0 var(--shelf-inset);
+    background: linear-gradient(180deg, rgba(73, 49, 28, 0.1), transparent 3rem),
+      repeating-linear-gradient(0deg, transparent, transparent 7px, rgba(120, 95, 60, 0.025) 8px), var(--shelf-back);
+    background-size: 100% var(--row-height);
+    box-shadow:
+      inset 5px 0 9px -8px #49311c,
+      inset -5px 0 9px -8px #49311c;
+
+    // Draw one board under each line of books, including the last line.
+    &::after {
+      position: absolute;
+      inset: 0 -0.85rem;
+      background: linear-gradient(
+        to top,
+        var(--shelf-edge) 3px,
+        var(--shelf-wood) 3px,
+        #c39b71 calc(var(--board-height) - 2px),
+        #d9b997 calc(var(--board-height) - 2px),
+        #d9b997 var(--board-height),
+        transparent var(--board-height)
+      );
+      background-size: 100% var(--row-height);
+      pointer-events: none;
+      content: "";
+    }
+  }
+
+  .bookshelf-books {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: clamp(0.25rem, 0.7vw, 0.35rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .bookshelf-book {
+    --spine-color: #345365;
+    --spine-ink: #fff2d9;
+    --book-height: clamp(13.4rem, 30vw, 16rem);
+    --book-width: clamp(2.75rem, 8.35vw, 4rem);
+
+    display: flex;
+    flex: 1 0 var(--book-width);
+    align-items: flex-end;
+    min-width: 0;
+    height: var(--row-height);
+    padding-bottom: var(--board-height);
+
+    // Keep the last book and plant together. Leave any extra space between them.
+    &:last-child {
+      flex: 9999 0 calc(var(--book-width) + var(--plant-width));
+
+      .book-spine {
+        width: var(--book-width);
+      }
+    }
+  }
+
+  .book-color-1 {
+    --spine-color: #914e3c;
+  }
+  .book-color-2 {
+    --spine-color: #596349;
+  }
+  .book-color-3 {
+    --spine-color: #8b622b;
+  }
+  .book-color-4 {
+    --spine-color: #514b68;
+  }
+  .book-color-5 {
+    --spine-color: #386866;
+  }
+  .book-color-6 {
+    --spine-color: #783e49;
+  }
+  .book-color-7 {
+    --spine-color: #434c52;
+  }
+
+  .book-shape-1 {
+    --book-height: var(--tallest-book);
+    --book-width: clamp(3rem, 9.2vw, 4.4rem);
+  }
+
+  .book-shape-2 {
+    --book-height: clamp(11.5rem, 29vw, 15.5rem);
+    --book-width: clamp(2.875rem, 8.75vw, 4.2rem);
+  }
+
+  .book-shape-3 {
+    --book-height: clamp(13rem, 33vw, 17.3rem);
+    --book-width: clamp(3.125rem, 9.8vw, 4.7rem);
+  }
+
+  .book-shape-4 {
+    --book-height: clamp(12.4rem, 31vw, 16.6rem);
+  }
+
+  .book-spine {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: var(--book-height);
+    padding: 1.65rem 0.3rem 0.75rem;
+    border: 1px solid rgba(0, 0, 0, 0.18);
+    border-radius: 3px 5px 2px 2px;
+    background-color: var(--spine-color);
+    background-image: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.22),
+      transparent 12%,
+      rgba(255, 255, 255, 0.1) 18%,
+      transparent 26%,
+      rgba(0, 0, 0, 0.13)
+    );
+    box-shadow:
+      inset -2px 0 0 rgba(0, 0, 0, 0.12),
+      3px 0 4px -2px rgba(30, 20, 15, 0.35);
+    color: var(--spine-ink);
+    text-decoration: none;
+    transform-origin: center bottom;
+    transition:
+      transform 220ms ease,
+      box-shadow 220ms ease;
+
+    &::before {
+      position: absolute;
+      top: 0.7rem;
+      right: 0.35rem;
+      left: 0.35rem;
+      height: 5px;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+      opacity: 0.55;
+      content: "";
+    }
+
+    &:hover,
+    &:focus-visible,
+    &[aria-expanded="true"] {
+      z-index: 2;
+      color: var(--spine-ink);
+      text-decoration: none;
+      transform: translateY(-9px) rotate(-2deg);
+      box-shadow:
+        inset -2px 0 0 rgba(0, 0, 0, 0.12),
+        7px 9px 10px -6px rgba(30, 20, 15, 0.4);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--global-text-color);
+      outline-offset: 4px;
+    }
+  }
+
+  .book-spine-title,
+  .book-spine-number {
+    color: inherit;
+  }
+
+  .book-spine-title {
+    max-height: calc(100% - 1.5rem);
+    overflow: hidden;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(0.8rem, 1.8vw, 1.05rem);
+    font-weight: 400;
+    line-height: 1.1;
+    text-align: left;
+    writing-mode: vertical-rl;
+    text-orientation: sideways;
+    transform: rotate(180deg);
+  }
+
+  .book-spine-number {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    opacity: 0.75;
+  }
+
+  .bookshelf-plant {
+    position: absolute;
+    right: var(--shelf-inset);
+    bottom: var(--board-height);
+    width: 4rem;
+    height: 8rem;
+    transform: rotate(3deg);
+  }
+
+  .bookshelf-plant-stem {
+    position: absolute;
+    bottom: 2.1rem;
+    left: 1.9rem;
+    width: 2px;
+    height: 5.4rem;
+    border-radius: 50%;
+    background: #647456;
+    transform: rotate(-8deg);
+  }
+
+  .bookshelf-plant-leaf {
+    position: absolute;
+    width: 1.5rem;
+    height: 0.8rem;
+    border-radius: 2px 90% 2px 90%;
+    background: #7a8c63;
+  }
+
+  .leaf-one {
+    top: 1rem;
+    left: 0.55rem;
+    transform: rotate(15deg);
+  }
+  .leaf-two {
+    top: 2.2rem;
+    left: 1.9rem;
+    transform: rotate(-70deg);
+  }
+  .leaf-three {
+    top: 3.1rem;
+    left: 0.6rem;
+    transform: rotate(10deg);
+  }
+
+  .bookshelf-plant-pot {
+    position: absolute;
+    bottom: 0;
+    left: 0.65rem;
+    width: 2.75rem;
+    height: 2.5rem;
+    border-top: 5px solid #b97858;
+    border-radius: 2px 2px 10px 10px;
+    background: linear-gradient(90deg, #a56b50, #c38b68 70%, #b87d5b);
+    box-shadow: 3px 4px 4px -4px rgba(55, 37, 20, 0.6);
+  }
+
+  .bookshelf-hint {
+    margin: 1rem 0 1.5rem;
+    font-size: 0.78rem;
+    text-align: center;
+    opacity: 0.7;
+  }
+
+  .bookshelf-hint-touch {
+    display: none;
+  }
+
+  .bookshelf-catalogue {
+    min-height: 9rem;
+    padding: 1.5rem clamp(1rem, 4vw, 2rem);
+    border: 1px solid var(--global-divider-color);
+    border-radius: 3px;
+    background: var(--shelf-paper);
+    color: var(--shelf-ink);
+  }
+
+  .book-card {
+    display: flex;
+    gap: clamp(1rem, 4vw, 2rem);
+    scroll-margin-top: 6rem;
+
+    &[hidden] {
+      display: none;
+    }
+
+    & + .book-card:not([hidden]) {
+      margin-top: 1.5rem;
+    }
+  }
+
+  &.is-interactive .book-card {
+    margin-top: 0;
+  }
+
+  .book-card-number {
+    padding-top: 0.1rem;
+    color: var(--shelf-muted);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.7rem;
+    font-style: italic;
+    line-height: 1;
+  }
+
+  .book-card-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .book-card-title {
+    margin: 0 0 0.4rem;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.25rem, 3vw, 1.55rem);
+    font-weight: 400;
+    line-height: 1.3;
+  }
+
+  .book-card-authors {
+    margin: 0;
+    color: var(--shelf-muted);
+    font-size: 0.92rem;
+  }
+  .book-card-note {
+    margin: 1rem 0 0;
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+
+  .bookshelf-row-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--row-height);
+    color: var(--shelf-muted);
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    text-align: center;
+  }
+}
+
+html[data-theme="dark"] .bookshelf {
+  --shelf-back: #363630;
+  --shelf-wood: #765b43;
+  --shelf-edge: #4d3a2b;
+  --shelf-paper: #292b28;
+  --shelf-ink: #eee9df;
+  --shelf-muted: #bebdaf;
+}
+
+@media (max-width: 600px) {
+  .bookshelf .bookshelf-interior {
+    --plant-width: 3rem;
+  }
+
+  .bookshelf .bookshelf-plant {
+    transform: scale(0.75) rotate(3deg);
+    transform-origin: right bottom;
+  }
+}
+
+@media (hover: none) {
+  .bookshelf .bookshelf-hint-pointer {
+    display: none;
+  }
+  .bookshelf .bookshelf-hint-touch {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bookshelf .book-spine {
+    transition: none;
+
+    &:hover,
+    &:focus-visible,
+    &[aria-expanded="true"] {
+      transform: none;
+    }
+  }
+}

@@ -1,0 +1,75 @@
+<div class="bookshelf" data-bookshelf>
+  {% if site.data.books.size > 0 %}
+    <div class="bookshelf-heading">
+      <span class="bookshelf-label">The reading shelf</span>
+      <span class="bookshelf-count">
+        {{- site.data.books.size }}
+        {% if site.data.books.size == 1 %}book{% else %}books{% endif -%}
+      </span>
+    </div>
+
+    <div class="bookshelf-case">
+      <div class="bookshelf-interior">
+        <ul class="bookshelf-books" aria-label="Book recommendations">
+          {% for book in site.data.books %}
+            <li class="bookshelf-book book-color-{{ forloop.index0 | modulo: 8 }} book-shape-{{ forloop.index0 | modulo: 5 }}">
+              <a
+                class="book-spine"
+                href="#book-{{ forloop.index }}"
+                aria-controls="book-{{ forloop.index }}"
+                aria-label="{{ book.title | escape }}, by {{ book.authors | escape }}"
+              >
+                <span class="book-spine-title" aria-hidden="true">{{ book.title | escape }}</span>
+                <span class="book-spine-number" aria-hidden="true">
+                  {%- if forloop.index < 10 %}0{% endif -%}
+                  {{- forloop.index -}}
+                </span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+        <div class="bookshelf-plant" aria-hidden="true">
+          <span class="bookshelf-plant-stem"></span>
+          <span class="bookshelf-plant-leaf leaf-one"></span>
+          <span class="bookshelf-plant-leaf leaf-two"></span>
+          <span class="bookshelf-plant-leaf leaf-three"></span>
+          <span class="bookshelf-plant-pot"></span>
+        </div>
+      </div>
+    </div>
+
+    <p class="bookshelf-hint">
+      <span class="bookshelf-hint-pointer">Hover over a spine to take a closer look.</span>
+      <span class="bookshelf-hint-touch">Tap a spine to take a closer look.</span>
+    </p>
+
+    <div class="bookshelf-catalogue" aria-live="polite" aria-relevant="additions text">
+      {% for book in site.data.books %}
+        <section class="book-card" id="book-{{ forloop.index }}" aria-labelledby="book-title-{{ forloop.index }}">
+          <span class="book-card-number" aria-hidden="true">
+            {%- if forloop.index < 10 %}0{% endif -%}
+            {{- forloop.index -}}
+          </span>
+          <div class="book-card-content">
+            <h2 class="book-card-title" id="book-title-{{ forloop.index }}">{{ book.title | escape }}</h2>
+            <p class="book-card-authors">{{ book.authors | escape }}</p>
+            {% assign note = book.note | default: '' | strip %}
+            {% if note != empty %}
+              <p class="book-card-note">{{ note | escape | newline_to_br }}</p>
+            {% endif %}
+          </div>
+        </section>
+      {% endfor %}
+    </div>
+
+  {% else %}
+    <div class="bookshelf-case">
+      <div class="bookshelf-interior bookshelf-row-empty">
+        <p>Your next good read belongs here.</p>
+      </div>
+    </div>
+    <p class="bookshelf-hint">Recommendations coming soon.</p>
+  {% endif %}
+</div>
+
+<script src="{{ '/assets/js/bookshelf.js' | relative_url | bust_file_cache }}" defer></script>
