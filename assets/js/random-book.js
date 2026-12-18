@@ -1,0 +1,1 @@
+(()=>{const e=document.querySelector(".book-picker"),o=Array.from(e.querySelectorAll(".book-pick"));let t;e.querySelector("button").addEventListener("click",()=>{const e=o.length>1?o.filter(e=>e!==t):o;t&&(t.hidden=!0),(t=e[Math.floor(Math.random()*e.length)]).hidden=!1,t.scrollIntoView({block:"nearest"})}),e.hidden=!1})();
